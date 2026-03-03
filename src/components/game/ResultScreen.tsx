@@ -17,8 +17,8 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
 }) => {
   const resultData = isVictory 
     ? {
-        title: "Perfect! Delicious Spaghetti!",
-        // Reference for developer: Update 'victory-spaghetti' in src/lib/placeholder-images.json
+        title: "Perfect!",
+        description: "You used all the correct ingredients for a delicious spaghetti!",
         image: PlaceHolderImages.find(img => img.id === 'victory-spaghetti')?.imageUrl || '',
         icon: Trophy,
         bgColor: "bg-green-50/95",
@@ -26,8 +26,8 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
         hint: "delicious spaghetti"
       }
     : {
-        title: "Oh no! The spaghetti is ruined!",
-        // Reference for developer: Update 'defeat-spaghetti' in src/lib/placeholder-images.json
+        title: "Oh no!",
+        description: "The spaghetti is ruined because some ingredients were incorrect or missing.",
         image: PlaceHolderImages.find(img => img.id === 'defeat-spaghetti')?.imageUrl || '',
         icon: Frown,
         bgColor: "bg-red-50/95",
@@ -39,24 +39,28 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
 
   return (
     <div className={`fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 backdrop-blur-sm ${resultData.bgColor}`}>
-      <div className="max-w-md w-full text-center space-y-8 animate-in fade-in zoom-in duration-500">
+      <div className="max-w-md w-full text-center space-y-6 animate-in fade-in zoom-in duration-500">
         <div className="flex justify-center">
           <div className={`p-4 rounded-full ${isVictory ? 'bg-yellow-100 text-yellow-600' : 'bg-red-100 text-red-600'}`}>
             <Icon size={64} />
           </div>
         </div>
         
-        <h2 className={`text-3xl md:text-4xl font-bold ${resultData.textColor}`}>
-          {resultData.title}
-        </h2>
+        <div className="space-y-2">
+          <h2 className={`text-4xl font-black ${resultData.textColor}`}>
+            {resultData.title}
+          </h2>
+          <p className="text-lg font-medium text-slate-600">
+            {resultData.description}
+          </p>
+        </div>
 
-        {/* Transparent Image Container: No background, no border, no shadow */}
         <div className="relative aspect-video w-full flex items-center justify-center">
           <Image
             src={resultData.image}
             alt="Result"
             fill
-            className="object-contain" // Ensures transparent image isn't cropped
+            className="object-contain"
             data-ai-hint={resultData.hint}
           />
         </div>

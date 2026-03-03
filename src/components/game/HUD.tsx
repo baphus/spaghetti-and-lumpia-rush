@@ -14,15 +14,24 @@ export const HUD: React.FC<HUDProps> = ({ timeLeft, selectedCount }) => {
   };
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md shadow-sm border-b py-3 px-6 flex justify-between items-center">
-      <div className="flex items-center gap-2 font-bold text-primary">
-        <Timer className="w-6 h-6" />
-        <span className="text-xl tabular-nums">{formatTime(timeLeft)}</span>
+    <>
+      {/* Timer - Top Left */}
+      <div className="absolute top-6 left-6 z-10 flex flex-col items-start">
+        <div className="flex items-center gap-2 px-4 py-2 bg-white/40 backdrop-blur-sm rounded-2xl border border-white/50 shadow-sm">
+          <Timer className="w-5 h-5 text-primary" />
+          <span className="text-2xl font-black tabular-nums text-slate-800">{formatTime(timeLeft)}</span>
+        </div>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 ml-2 mt-1">Time Remaining</span>
       </div>
-      <div className="flex items-center gap-2 font-semibold text-accent">
-        <ShoppingBasket className="w-6 h-6" />
-        <span className="text-lg">{selectedCount}/5</span>
+
+      {/* Counter - Top Right */}
+      <div className="absolute top-6 right-6 z-10 flex flex-col items-end">
+        <div className="flex items-center gap-2 px-4 py-2 bg-white/40 backdrop-blur-sm rounded-2xl border border-white/50 shadow-sm">
+          <span className="text-2xl font-black text-slate-800">{selectedCount}/5</span>
+          <ShoppingBasket className="w-5 h-5 text-accent" />
+        </div>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mr-2 mt-1">Ingredients Added</span>
       </div>
-    </div>
+    </>
   );
 };

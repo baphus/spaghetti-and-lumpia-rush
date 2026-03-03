@@ -20,7 +20,6 @@ export default function SpaghettiRush() {
   const [mobileSelectedId, setMobileSelectedId] = useState<string | null>(null);
   const [radius, setRadius] = useState(300);
 
-  // Helper to shuffle array
   const shuffleArray = (array: Ingredient[]) => {
     const shuffled = [...array];
     for (let i = shuffled.length - 1; i > 0; i--) {
@@ -30,7 +29,6 @@ export default function SpaghettiRush() {
     return shuffled;
   };
 
-  // Shuffle on start and reset
   const startGame = () => {
     setShuffledIngredients(shuffleArray(INGREDIENTS));
     setGameState('PLAYING');
@@ -46,18 +44,17 @@ export default function SpaghettiRush() {
     setMobileSelectedId(null);
   };
 
-  // Update circle radius based on screen size to ensure a perfect ring around the central pot
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth;
       const height = window.innerHeight;
       const minDim = Math.min(width, height);
       
-      // Increased radius and constraints for larger images
       if (width < 640) {
         setRadius(Math.max(180, minDim * 0.44));
       } else {
-        setRadius(Math.max(340, minDim * 0.40));
+        // Slightly larger radius to ensure images don't overlap the central UI elements
+        setRadius(Math.max(340, minDim * 0.38));
       }
     };
 
@@ -153,10 +150,9 @@ export default function SpaghettiRush() {
 
   return (
     <div className="min-h-screen bg-[#F4F1F0] relative overflow-hidden flex items-center justify-center">
+      {/* Background/Environment */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Countertop Texture */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_2px_2px,rgba(0,0,0,0.1)_1px,transparent_0)] bg-[length:40px_40px]" />
-        {/* Edge Accents */}
         <div className="absolute top-0 left-0 right-0 h-4 bg-slate-200 border-b-2 border-slate-300" />
         <div className="absolute bottom-0 left-0 right-0 h-4 bg-slate-200 border-t-2 border-slate-300" />
       </div>
