@@ -21,7 +21,7 @@
     {
       "id": "garlic",
       "description": "REPLACE ME: Upload a transparent PNG of garlic",
-      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550668/ChatGPT_Image_Mar_3_2026_10_54_29_PM_fvc8nv.png",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550883/ChatGPT_Image_Mar_3_2026_11_14_30_PM_kqxzpe.png",
       "imageHint": "garlic bulb"
     },
     {
@@ -69,13 +69,13 @@
     {
       "id": "ground-pork",
       "description": "REPLACE ME: Upload a transparent PNG of ground pork",
-      "imageUrl": "https://images.unsplash.com/photo-1632154023554-c2975e9be348?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyYXclMjBtZWF0fGVufDB8fHx8MTc3MjQ3MzI5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772553038/istockphoto-1486973145-612x612_etyxfs.png",
       "imageHint": "raw meat"
     },
     {
       "id": "carrots",
       "description": "REPLACE ME: Upload a transparent PNG of shredded carrots",
-      "imageUrl": "https://images.unsplash.com/photo-1633380110125-f6e685676160?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXJyb3RzfGVufDB8fHx8MTc3MjU1MjMwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772553037/pngtree-fresh-organic-carrots-in-a-neat-stack-png-image_20009282_ngmeuo.png",
       "imageHint": "carrots"
     },
     {
@@ -87,13 +87,13 @@
     {
       "id": "soy-sauce",
       "description": "REPLACE ME: Upload a transparent PNG of soy sauce",
-      "imageUrl": "https://images.unsplash.com/photo-1757800499190-9927c5806d36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzYXVjZSUyMGJvdHRsZXxlbnwwfHx8fDE3NzI1NTIzMDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772553320/pngimg.com_-_banana_PNG824_oiijuh.png",
       "imageHint": "sauce bottle"
     },
     {
       "id": "pepper",
       "description": "REPLACE ME: Upload a transparent PNG of black pepper",
-      "imageUrl": "https://images.unsplash.com/photo-1574685379681-1aacfc4f22d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmxhY2slMjBwZXBwZXJ8ZW58MHx8fHwxNzcyNTUyMzAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550796/ChatGPT_Image_Mar_3_2026_10_45_14_PM_ibucao.png",
       "imageHint": "black pepper"
     },
     {
@@ -105,31 +105,31 @@
     {
       "id": "strawberry",
       "description": "REPLACE ME: Upload a transparent PNG of a strawberry",
-      "imageUrl": "https://images.unsplash.com/photo-1594282241894-4da286138f44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdHJhd2JlcnJ5fGVufDB8fHx8MTc3MjUzMTExMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550667/ChatGPT_Image_Mar_3_2026_11_09_38_PM_sgupmq.png",
       "imageHint": "strawberry"
     },
     {
       "id": "ice-cream",
       "description": "REPLACE ME: Upload a transparent PNG of ice cream",
-      "imageUrl": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxpY2UlMjBjcmVhbXxlbnwwfHx8fDE3NzI1MzExMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772553376/pngtree-cooked-rice-from-photo-cut-out-png-image_10150858_yyri6x.png",
       "imageHint": "ice cream"
     },
     {
       "id": "pizza",
       "description": "REPLACE ME: Upload a transparent PNG of pizza",
-      "imageUrl": "https://images.unsplash.com/photo-1584365685547-9a5fb6f3a70c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGl6emElMjBzbGljZXxlbnwwfHx8fDE3NzI1MDgyNzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772553511/ai-generated-hot-pepperoni-pizza-slice-with-melting-cheese-on-transparent-background-stock-png_xcsnvx.png",
       "imageHint": "pizza slice"
     },
     {
       "id": "battery",
       "description": "REPLACE ME: Upload a transparent PNG of a battery",
-      "imageUrl": "https://images.unsplash.com/photo-1591964006776-90b32e88f5ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxiYXR0ZXJ5fGVufDB8fHx8MTc3MjU1MjMwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772553565/AAA-Battery-PNG-Free-Image_hofqgu.png",
       "imageHint": "battery"
     },
     {
       "id": "shoe",
       "description": "REPLACE ME: Upload a transparent PNG of a shoe",
-      "imageUrl": "https://images.unsplash.com/photo-1511283402428-355853756676?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvbGQlMjBzaG9lfGVufDB8fHx8MTc3MjU1MjMwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772553600/5-2-strawberry-high-quality-png_cuwobj.png",
       "imageHint": "old shoe"
     },
     {
