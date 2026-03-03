@@ -1,3 +1,9 @@
+import SpaghettiRush from '@/components/game/SpaghettiRush';
+
 export default function Home() {
-  return <></>;
+  return (
+    <main className="selection:bg-accent selection:text-white">
+      <SpaghettiRush />
+    </main>
+  );
 }

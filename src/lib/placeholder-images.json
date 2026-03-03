@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "spaghetti-pasta",
+      "description": "Dried spaghetti pasta strands",
+      "imageUrl": "https://images.unsplash.com/photo-1579584035092-053b2bd1cf12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzcGFnaGV0dGklMjBwYXN0YXxlbnwwfHx8fDE3NzI1NDE3Njl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spaghetti pasta"
+    },
+    {
+      "id": "tomato-sauce",
+      "description": "Red tomato marinara sauce in a jar",
+      "imageUrl": "https://images.unsplash.com/photo-1529566260205-50597c058463?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0b21hdG8lMjBzYXVjZXxlbnwwfHx8fDE3NzI1NDcyOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tomato sauce"
+    },
+    {
+      "id": "ground-meat",
+      "description": "Fresh ground beef or meatballs",
+      "imageUrl": "https://images.unsplash.com/photo-1629725061970-2edfd1c52256?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncm91bmQlMjBtZWF0fGVufDB8fHx8MTc3MjU0NzI5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ground meat"
+    },
+    {
+      "id": "garlic",
+      "description": "Fresh garlic bulbs and cloves",
+      "imageUrl": "https://images.unsplash.com/photo-1755999388544-b113e804b573?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnYXJsaWMlMjBidWxifGVufDB8fHx8MTc3MjU0NzI5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "garlic bulb"
+    },
+    {
+      "id": "onion",
+      "description": "Fresh yellow or red onions",
+      "imageUrl": "https://images.unsplash.com/photo-1770430609141-48f0d1d5bf8d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx5ZWxsb3clMjBvbmlvbnxlbnwwfHx8fDE3NzI1NDcyOTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yellow onion"
+    },
+    {
+      "id": "chocolate-syrup",
+      "description": "Dark brown chocolate syrup bottle",
+      "imageUrl": "https://images.unsplash.com/photo-1623000850229-ad83232ea6c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaG9jb2xhdGUlMjBzeXJ1cHxlbnwwfHx8fDE3NzI1NDcyOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate syrup"
+    },
+    {
+      "id": "banana-slices",
+      "description": "Freshly cut yellow banana slices",
+      "imageUrl": "https://images.unsplash.com/photo-1764957078725-74ca0ecc23a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmFuYW5hJTIwc2xpY2VzfGVufDB8fHx8MTc3MjU0NzI5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "banana slices"
+    },
+    {
+      "id": "marshmallows",
+      "description": "White fluffy marshmallows",
+      "imageUrl": "https://images.unsplash.com/photo-1635275074882-09b3dbd50155?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3aGl0ZSUyMG1hcnNobWFsbG93c3xlbnwwfHx8fDE3NzI1NDcyOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white marshmallows"
+    },
+    {
+      "id": "toothpaste",
+      "description": "A tube of minty toothpaste",
+      "imageUrl": "https://images.unsplash.com/photo-1706612203605-a2c0891f5766?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0b290aHBhc3RlJTIwdHViZXxlbnwwfHx8fDE3NzI1NDcyOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "toothpaste tube"
+    },
+    {
+      "id": "fish-sauce",
+      "description": "Amber colored liquid fish sauce bottle",
+      "imageUrl": "https://images.unsplash.com/photo-1582581720432-de83a98176ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmaXNoJTIwc2F1Y2V8ZW58MHx8fHwxNzcyNTQ3MjkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fish sauce"
+    },
+    {
+      "id": "victory-spaghetti",
+      "description": "A perfectly plated dish of delicious spaghetti with meatballs",
+      "imageUrl": "https://images.unsplash.com/photo-1757844741649-5d8c0f457609?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGVsaWNpb3VzJTIwc3BhZ2hldHRpfGVufDB8fHx8MTc3MjU0NzI5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "delicious spaghetti"
+    },
+    {
+      "id": "defeat-spaghetti",
+      "description": "A messy, unappetizing bowl of ruined food",
+      "imageUrl": "https://images.unsplash.com/photo-1616421382754-a08772dd3c94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxydWluZWQlMjBmb29kfGVufDB8fHx8MTc3MjU0NzI5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ruined food"
+    }
+  ]
 }
