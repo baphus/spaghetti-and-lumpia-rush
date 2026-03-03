@@ -1,5 +1,11 @@
 import { PlaceHolderImages } from './placeholder-images';
 
+/**
+ * INGREDIENT IMAGE REPLACEMENT GUIDE:
+ * To swap images, update the 'imageUrl' fields in 'src/lib/placeholder-images.json'
+ * for the corresponding IDs (e.g., 'spaghetti-pasta', 'tomato-sauce', etc.)
+ */
+
 export interface Ingredient {
   id: string;
   name: string;
