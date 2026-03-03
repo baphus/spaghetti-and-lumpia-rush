@@ -9,7 +9,6 @@ import { ResultScreen } from './ResultScreen';
 import { INGREDIENTS } from '@/lib/game-data';
 import { Button } from '@/components/ui/button';
 import { Play, ChefHat } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 type GameState = 'START' | 'PLAYING' | 'VICTORY' | 'DEFEAT';
 
@@ -21,7 +20,7 @@ export default function SpaghettiRush() {
   const [mobileSelectedId, setMobileSelectedId] = useState<string | null>(null);
   const [radius, setRadius] = useState(300);
 
-  // Update circle radius based on screen size
+  // Update circle radius based on screen size to prevent overlap with the pot
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth;
@@ -29,9 +28,11 @@ export default function SpaghettiRush() {
       const minDim = Math.min(width, height);
       
       if (width < 640) {
-        setRadius(minDim * 0.38); // Closer for mobile
+        // Mobile: Pot radius is ~112px, Ingredient radius ~48px. 160px is the "touching" point.
+        setRadius(Math.max(170, minDim * 0.45));
       } else {
-        setRadius(minDim * 0.35); // Comfortable distance for desktop
+        // Desktop: Pot radius is ~160px, Ingredient radius ~56px. 216px is the "touching" point.
+        setRadius(Math.max(260, minDim * 0.35));
       }
     };
 
@@ -150,17 +151,12 @@ export default function SpaghettiRush() {
         {/* Kitchen Borders (Cabinets) */}
         <div className="absolute top-0 left-0 right-0 h-4 bg-slate-200 border-b-2 border-slate-300" />
         <div className="absolute bottom-0 left-0 right-0 h-4 bg-slate-200 border-t-2 border-slate-300" />
-        
-        {/* Decorative Kitchen Items */}
-        <div className="absolute top-20 left-10 w-32 h-32 rounded-full bg-slate-200/50 border-4 border-slate-300/50 flex items-center justify-center">
-           <span className="text-slate-400 font-bold uppercase tracking-widest text-xs opacity-50">Prep Board</span>
-        </div>
       </div>
 
       <HUD timeLeft={timeLeft} selectedCount={selectedIngredients.length} />
 
       {/* Main Game Arena */}
-      <div className="relative w-full h-full flex items-center justify-center min-h-screen pt-16">
+      <div className="relative w-full h-full flex items-center justify-center min-h-screen">
         
         {/* Central Pot */}
         <div className="relative z-20">
@@ -187,10 +183,9 @@ export default function SpaghettiRush() {
                   key={ingredient.id}
                   className="absolute pointer-events-auto transition-transform duration-500 ease-out"
                   style={{
-                    transform: `translate(${x}px, ${y}px)`,
-                    // Adjust for the size of the IngredientTile (roughly 100px wide/high)
-                    marginLeft: '-50px', 
-                    marginTop: '-50px'
+                    left: `calc(50% + ${x}px)`,
+                    top: `calc(50% + ${y}px)`,
+                    transform: `translate(-50%, -50%)`, // Centers the tile relative to its x/y point
                   }}
                 >
                   <IngredientTile
