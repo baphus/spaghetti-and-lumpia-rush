@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from 'react';
@@ -40,7 +39,7 @@ export const IngredientTile: React.FC<IngredientTileProps> = ({
       )}
     >
       {/* Visual representation of the ingredient */}
-      <div className="relative w-20 h-20 md:w-24 md:h-24 mb-1">
+      <div className="relative w-20 h-20 md:w-24 md:h-24">
         <Image
           src={ingredient.img}
           alt={`Ingredient: ${ingredient.name}`}
@@ -49,15 +48,6 @@ export const IngredientTile: React.FC<IngredientTileProps> = ({
           data-ai-hint={ingredient.hint}
         />
       </div>
-
-      {/* Ingredient name tag */}
-      <span className={cn(
-        "text-[10px] md:text-xs font-black text-center leading-tight uppercase tracking-widest px-2 py-1 rounded-full",
-        "bg-black/5 text-slate-800 backdrop-blur-sm",
-        isDisabled && "hidden"
-      )}>
-        {ingredient.name}
-      </span>
       
       {!isDisabled && !isSelectedForMobile && (
         <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 rounded-full transition-opacity pointer-events-none" />

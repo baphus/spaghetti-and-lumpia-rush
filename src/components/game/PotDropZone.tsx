@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Utensils } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -80,9 +79,6 @@ export const PotDropZone: React.FC<PotDropZoneProps> = ({
         )}>
           <Utensils className="w-8 h-8 md:w-12 md:h-12" />
         </div>
-        <span className="text-[10px] md:text-sm font-black uppercase tracking-widest mt-2 text-slate-300">
-          {selectedCount < 5 ? "Toss it in!" : "Boiling..."}
-        </span>
       </div>
 
       {/* Steam effect */}

@@ -21,7 +21,7 @@ export const HUD: React.FC<HUDProps> = ({ timeLeft, selectedCount }) => {
       </div>
       <div className="flex items-center gap-2 font-semibold text-accent">
         <ShoppingBasket className="w-6 h-6" />
-        <span className="text-lg">{selectedCount}/5 Ingredients Selected</span>
+        <span className="text-lg">{selectedCount}/5</span>
       </div>
     </div>
   );
