@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -6,7 +5,7 @@ import { HUD } from './HUD';
 import { IngredientTile } from './IngredientTile';
 import { PotDropZone } from './PotDropZone';
 import { ResultScreen } from './ResultScreen';
-import { INGREDIENTS } from '@/lib/game-data';
+import { INGREDIENTS, Ingredient } from '@/lib/game-data';
 import { Button } from '@/components/ui/button';
 import { Play, ChefHat } from 'lucide-react';
 
@@ -16,9 +15,26 @@ export default function SpaghettiRush() {
   const [gameState, setGameState] = useState<GameState>('START');
   const [timeLeft, setTimeLeft] = useState(60);
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
+  const [shuffledIngredients, setShuffledIngredients] = useState<Ingredient[]>([]);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
   const [mobileSelectedId, setMobileSelectedId] = useState<string | null>(null);
   const [radius, setRadius] = useState(300);
+
+  // Helper to shuffle array
+  const shuffleArray = (array: Ingredient[]) => {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  };
+
+  // Initial shuffle on mount to avoid empty state if somehow needed, 
+  // but primary shuffle happens on startGame
+  useEffect(() => {
+    setShuffledIngredients(shuffleArray(INGREDIENTS));
+  }, []);
 
   // Update circle radius based on screen size to ensure a perfect ring around the central pot
   useEffect(() => {
@@ -28,20 +44,19 @@ export default function SpaghettiRush() {
       const minDim = Math.min(width, height);
       
       if (width < 640) {
-        // Mobile: Pot is smaller, ring radius adjusted accordingly
         setRadius(Math.max(160, minDim * 0.42));
       } else {
-        // Desktop: Larger pot, ingredients orbit at a wider distance
         setRadius(Math.max(280, minDim * 0.38));
       }
     };
 
     handleResize();
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    return () => window.removeResizeListener('resize', handleResize);
   }, []);
 
   const startGame = () => {
+    setShuffledIngredients(shuffleArray(INGREDIENTS));
     setGameState('PLAYING');
     setTimeLeft(60);
     setSelectedIngredients([]);
@@ -113,7 +128,6 @@ export default function SpaghettiRush() {
   if (gameState === 'START') {
     return (
       <div className="min-h-screen flex items-center justify-center p-6 bg-[#FDFBF7] relative overflow-hidden">
-        {/* Background Kitchen Elements */}
         <div className="absolute inset-0 opacity-5 pointer-events-none">
           <div className="absolute top-10 left-10 rotate-12"><ChefHat size={120} /></div>
           <div className="absolute bottom-10 right-10 -rotate-12"><ChefHat size={150} /></div>
@@ -143,22 +157,15 @@ export default function SpaghettiRush() {
 
   return (
     <div className="min-h-screen bg-[#F4F1F0] relative overflow-hidden flex items-center justify-center">
-      {/* Top-down kitchen countertop background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Countertop Marble Effect */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_2px_2px,rgba(0,0,0,0.1)_1px,transparent_0)] bg-[length:40px_40px]" />
-        
-        {/* Edge Accents */}
         <div className="absolute top-0 left-0 right-0 h-4 bg-slate-200 border-b-2 border-slate-300" />
         <div className="absolute bottom-0 left-0 right-0 h-4 bg-slate-200 border-t-2 border-slate-300" />
       </div>
 
       <HUD timeLeft={timeLeft} selectedCount={selectedIngredients.length} />
 
-      {/* Main Game Arena */}
       <div className="relative w-full h-full flex items-center justify-center min-h-screen">
-        
-        {/* Central Pot - The target for all ingredients */}
         <div className="relative z-20">
           <PotDropZone 
             onDrop={handleIngredientDrop}
@@ -168,12 +175,10 @@ export default function SpaghettiRush() {
           />
         </div>
 
-        {/* Circular Ring of Ingredients */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="relative w-full h-full flex items-center justify-center">
-            {INGREDIENTS.map((ingredient, index) => {
-              const total = INGREDIENTS.length;
-              // Angle calculated to place first item at the top (subtract PI/2)
+            {shuffledIngredients.map((ingredient, index) => {
+              const total = shuffledIngredients.length;
               const angle = (index * (2 * Math.PI) / total) - (Math.PI / 2);
               const x = Math.cos(angle) * radius;
               const y = Math.sin(angle) * radius;
