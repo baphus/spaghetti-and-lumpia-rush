@@ -61,6 +61,72 @@
       "imageHint": "fish sauce"
     },
     {
+      "id": "lumpia-wrapper",
+      "description": "REPLACE ME: Upload a transparent PNG of a circular lumpia wrapper",
+      "imageUrl": "https://images.unsplash.com/photo-1593759608136-45eb2ad9507d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0b3J0aWxsYXxlbnwwfHx8fDE3NzI1NTIzMDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tortilla"
+    },
+    {
+      "id": "ground-pork",
+      "description": "REPLACE ME: Upload a transparent PNG of ground pork",
+      "imageUrl": "https://images.unsplash.com/photo-1632154023554-c2975e9be348?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyYXclMjBtZWF0fGVufDB8fHx8MTc3MjQ3MzI5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "raw meat"
+    },
+    {
+      "id": "carrots",
+      "description": "REPLACE ME: Upload a transparent PNG of shredded carrots",
+      "imageUrl": "https://images.unsplash.com/photo-1633380110125-f6e685676160?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXJyb3RzfGVufDB8fHx8MTc3MjU1MjMwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "carrots"
+    },
+    {
+      "id": "cabbage",
+      "description": "REPLACE ME: Upload a transparent PNG of shredded cabbage",
+      "imageUrl": "https://images.unsplash.com/photo-1603049404411-13c2ca81a316?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYWJiYWdlfGVufDB8fHx8MTc3MjU1MjMwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cabbage"
+    },
+    {
+      "id": "soy-sauce",
+      "description": "REPLACE ME: Upload a transparent PNG of soy sauce",
+      "imageUrl": "https://images.unsplash.com/photo-1757800499190-9927c5806d36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzYXVjZSUyMGJvdHRsZXxlbnwwfHx8fDE3NzI1NTIzMDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sauce bottle"
+    },
+    {
+      "id": "pepper",
+      "description": "REPLACE ME: Upload a transparent PNG of black pepper",
+      "imageUrl": "https://images.unsplash.com/photo-1574685379681-1aacfc4f22d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmxhY2slMjBwZXBwZXJ8ZW58MHx8fHwxNzcyNTUyMzAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "black pepper"
+    },
+    {
+      "id": "strawberry",
+      "description": "REPLACE ME: Upload a transparent PNG of a strawberry",
+      "imageUrl": "https://images.unsplash.com/photo-1594282241894-4da286138f44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdHJhd2JlcnJ5fGVufDB8fHx8MTc3MjUzMTExMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "strawberry"
+    },
+    {
+      "id": "ice-cream",
+      "description": "REPLACE ME: Upload a transparent PNG of ice cream",
+      "imageUrl": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxpY2UlMjBjcmVhbXxlbnwwfHx8fDE3NzI1MzExMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ice cream"
+    },
+    {
+      "id": "pizza",
+      "description": "REPLACE ME: Upload a transparent PNG of pizza",
+      "imageUrl": "https://images.unsplash.com/photo-1584365685547-9a5fb6f3a70c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGl6emElMjBzbGljZXxlbnwwfHx8fDE3NzI1MDgyNzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pizza slice"
+    },
+    {
+      "id": "battery",
+      "description": "REPLACE ME: Upload a transparent PNG of a battery",
+      "imageUrl": "https://images.unsplash.com/photo-1591964006776-90b32e88f5ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxiYXR0ZXJ5fGVufDB8fHx8MTc3MjU1MjMwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "battery"
+    },
+    {
+      "id": "shoe",
+      "description": "REPLACE ME: Upload a transparent PNG of a shoe",
+      "imageUrl": "https://images.unsplash.com/photo-1511283402428-355853756676?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvbGQlMjBzaG9lfGVufDB8fHx8MTc3MjU1MjMwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "old shoe"
+    },
+    {
       "id": "victory-spaghetti",
       "description": "REPLACE ME: Upload a transparent PNG of a victory celebration/dish",
       "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772548837/ChatGPT_Image_Mar_3_2026_10_26_23_PM_xunsby.png",
@@ -71,6 +137,18 @@
       "description": "REPLACE ME: Upload a transparent PNG of a defeat/ruined dish",
       "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772548837/ChatGPT_Image_Mar_3_2026_10_36_37_PM_mslut2.png",
       "imageHint": "ruined food"
+    },
+    {
+      "id": "victory-lumpia",
+      "description": "REPLACE ME: Upload a transparent PNG of delicious lumpia",
+      "imageUrl": "https://picsum.photos/seed/victorylumpia/600/400",
+      "imageHint": "lumpia platter"
+    },
+    {
+      "id": "defeat-lumpia",
+      "description": "REPLACE ME: Upload a transparent PNG of ruined lumpia",
+      "imageUrl": "https://images.unsplash.com/photo-1770723372004-bd0bcdebb309?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxidXJudCUyMGZvb2R8ZW58MHx8fHwxNzcyNTUyMzAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "burnt food"
     }
   ]
 }

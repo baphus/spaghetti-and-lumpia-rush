@@ -1,14 +1,18 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Utensils } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface PotDropZoneProps {
   onDrop: (id: string) => void;
   isDraggingOver: boolean;
   setIsDraggingOver: (val: boolean) => void;
   selectedCount: number;
+  gameType: 'SPAGHETTI' | 'LUMPIA';
 }
 
 export const PotDropZone: React.FC<PotDropZoneProps> = ({
@@ -16,6 +20,7 @@ export const PotDropZone: React.FC<PotDropZoneProps> = ({
   isDraggingOver,
   setIsDraggingOver,
   selectedCount,
+  gameType
 }) => {
   const [showSplash, setShowSplash] = useState(false);
 
@@ -43,12 +48,52 @@ export const PotDropZone: React.FC<PotDropZoneProps> = ({
     setTimeout(() => setShowSplash(false), 600);
   };
 
-  // Watch for count changes to trigger splash for mobile clicks too
   useEffect(() => {
     if (selectedCount > 0) {
       triggerSplash();
     }
   }, [selectedCount]);
+
+  const wrapperImg = PlaceHolderImages.find(img => img.id === 'lumpia-wrapper')?.imageUrl || '';
+
+  if (gameType === 'LUMPIA') {
+    return (
+      <div
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDropEvent}
+        className={cn(
+          "relative w-72 h-72 md:w-[450px] md:h-[450px] transition-all duration-300 flex items-center justify-center",
+          isDraggingOver && "scale-105"
+        )}
+      >
+        <div className={cn(
+          "relative w-full h-full transition-transform duration-300",
+          showSplash && "scale-110"
+        )}>
+          <Image
+            src={wrapperImg}
+            alt="Lumpia Wrapper"
+            fill
+            className="object-contain drop-shadow-lg opacity-90"
+            data-ai-hint="lumpia wrapper"
+          />
+        </div>
+        
+        {showSplash && (
+          <div className="absolute inset-0 border-8 border-white/40 rounded-full animate-ping pointer-events-none z-20" />
+        )}
+        
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <Utensils className={cn(
+            "w-12 h-12 md:w-20 md:h-20 text-slate-400 opacity-20 transition-all",
+            isDraggingOver && "scale-125 opacity-40",
+            showSplash && "rotate-12 opacity-50"
+          )} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -62,11 +107,9 @@ export const PotDropZone: React.FC<PotDropZoneProps> = ({
         showSplash && "animate-bounce"
       )}
     >
-      {/* Handles */}
       <div className="absolute -left-8 top-1/2 -translate-y-1/2 w-10 h-20 bg-slate-600 rounded-l-xl z-0 shadow-inner" />
       <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-10 h-20 bg-slate-600 rounded-r-xl z-0 shadow-inner" />
 
-      {/* Boiling liquid effect */}
       <div className="absolute inset-2 bg-blue-400/10 rounded-full overflow-hidden">
         <div className="absolute inset-0 flex flex-wrap justify-around p-8 opacity-40">
           {[...Array(15)].map((_, i) => (
@@ -87,15 +130,12 @@ export const PotDropZone: React.FC<PotDropZoneProps> = ({
         </div>
       </div>
 
-      {/* Splash Animation Ring */}
       {showSplash && (
         <div className="absolute inset-0 border-[20px] border-white/40 rounded-full animate-ping pointer-events-none z-20" />
       )}
 
-      {/* Decorative inner rim */}
       <div className="absolute inset-0 border-[10px] border-black/30 rounded-full pointer-events-none" />
 
-      {/* Center content */}
       <div className="z-10 text-white flex flex-col items-center">
         <div className={cn(
           "bg-white/5 p-6 rounded-full transition-all duration-300",
@@ -106,7 +146,6 @@ export const PotDropZone: React.FC<PotDropZoneProps> = ({
         </div>
       </div>
 
-      {/* Steam effect */}
       <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 opacity-15 bg-gradient-to-t from-white to-transparent blur-3xl pointer-events-none animate-pulse" />
     </div>
   );
