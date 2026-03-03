@@ -30,31 +30,7 @@ export default function SpaghettiRush() {
     return shuffled;
   };
 
-  // Initial shuffle on mount to avoid empty state if somehow needed, 
-  // but primary shuffle happens on startGame
-  useEffect(() => {
-    setShuffledIngredients(shuffleArray(INGREDIENTS));
-  }, []);
-
-  // Update circle radius based on screen size to ensure a perfect ring around the central pot
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const minDim = Math.min(width, height);
-      
-      if (width < 640) {
-        setRadius(Math.max(160, minDim * 0.42));
-      } else {
-        setRadius(Math.max(280, minDim * 0.38));
-      }
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeResizeListener('resize', handleResize);
-  }, []);
-
+  // Shuffle on start and reset
   const startGame = () => {
     setShuffledIngredients(shuffleArray(INGREDIENTS));
     setGameState('PLAYING');
@@ -69,6 +45,26 @@ export default function SpaghettiRush() {
     setTimeLeft(60);
     setMobileSelectedId(null);
   };
+
+  // Update circle radius based on screen size to ensure a perfect ring around the central pot
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const minDim = Math.min(width, height);
+      
+      // Increased radius and constraints for larger images
+      if (width < 640) {
+        setRadius(Math.max(180, minDim * 0.44));
+      } else {
+        setRadius(Math.max(340, minDim * 0.40));
+      }
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const evaluateGame = useCallback((finalIngredients: string[]) => {
     if (finalIngredients.length < 5) {
@@ -158,7 +154,9 @@ export default function SpaghettiRush() {
   return (
     <div className="min-h-screen bg-[#F4F1F0] relative overflow-hidden flex items-center justify-center">
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Countertop Texture */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_2px_2px,rgba(0,0,0,0.1)_1px,transparent_0)] bg-[length:40px_40px]" />
+        {/* Edge Accents */}
         <div className="absolute top-0 left-0 right-0 h-4 bg-slate-200 border-b-2 border-slate-300" />
         <div className="absolute bottom-0 left-0 right-0 h-4 bg-slate-200 border-t-2 border-slate-300" />
       </div>
@@ -175,6 +173,7 @@ export default function SpaghettiRush() {
           />
         </div>
 
+        {/* Circular Arrangement of Ingredients */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="relative w-full h-full flex items-center justify-center">
             {shuffledIngredients.map((ingredient, index) => {

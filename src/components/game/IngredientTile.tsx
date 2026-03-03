@@ -36,12 +36,12 @@ export const IngredientTile: React.FC<IngredientTileProps> = ({
       onDragStart={handleDragStart}
       onClick={() => !isDisabled && onSelect(ingredient.id)}
       className={cn(
-        "group relative flex flex-col items-center p-2 transition-all duration-300 w-24 md:w-28 select-none",
+        "group relative flex flex-col items-center p-4 transition-all duration-300 w-32 md:w-44 select-none",
         isDisabled ? "opacity-0 scale-50 pointer-events-none" : "cursor-grab active:cursor-grabbing hover:scale-110 z-10",
-        isSelectedForMobile && "scale-110 z-30 drop-shadow-[0_0_20px_rgba(224,133,156,0.8)]"
+        isSelectedForMobile && "scale-110 z-30 drop-shadow-[0_0_30px_rgba(224,133,156,0.9)]"
       )}
     >
-      <div className="relative w-20 h-20 md:w-24 md:h-24 pointer-events-none">
+      <div className="relative w-28 h-28 md:w-40 md:h-40 pointer-events-none">
         <Image
           src={ingredient.img}
           alt={ingredient.name}
@@ -49,6 +49,7 @@ export const IngredientTile: React.FC<IngredientTileProps> = ({
           draggable={false} // Disable default browser image drag to allow container drag
           className="object-contain"
           data-ai-hint={ingredient.hint}
+          sizes="(max-width: 768px) 112px, 160px"
         />
       </div>
       
