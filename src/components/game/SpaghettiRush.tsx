@@ -20,7 +20,7 @@ export default function SpaghettiRush() {
   const [mobileSelectedId, setMobileSelectedId] = useState<string | null>(null);
   const [radius, setRadius] = useState(300);
 
-  // Update circle radius based on screen size to prevent overlap with the pot
+  // Update circle radius based on screen size to ensure a perfect ring around the central pot
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth;
@@ -28,11 +28,11 @@ export default function SpaghettiRush() {
       const minDim = Math.min(width, height);
       
       if (width < 640) {
-        // Mobile: Pot radius is ~112px, Ingredient radius ~48px. 160px is the "touching" point.
-        setRadius(Math.max(170, minDim * 0.45));
+        // Mobile: Pot is smaller, ring radius adjusted accordingly
+        setRadius(Math.max(160, minDim * 0.42));
       } else {
-        // Desktop: Pot radius is ~160px, Ingredient radius ~56px. 216px is the "touching" point.
-        setRadius(Math.max(260, minDim * 0.35));
+        // Desktop: Larger pot, ingredients orbit at a wider distance
+        setRadius(Math.max(280, minDim * 0.38));
       }
     };
 
@@ -143,12 +143,12 @@ export default function SpaghettiRush() {
 
   return (
     <div className="min-h-screen bg-[#F4F1F0] relative overflow-hidden flex items-center justify-center">
-      {/* Top-down kitchen background details */}
+      {/* Top-down kitchen countertop background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Countertop Marble Effect */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_2px_2px,rgba(0,0,0,0.1)_1px,transparent_0)] bg-[length:40px_40px]" />
         
-        {/* Kitchen Borders (Cabinets) */}
+        {/* Edge Accents */}
         <div className="absolute top-0 left-0 right-0 h-4 bg-slate-200 border-b-2 border-slate-300" />
         <div className="absolute bottom-0 left-0 right-0 h-4 bg-slate-200 border-t-2 border-slate-300" />
       </div>
@@ -158,7 +158,7 @@ export default function SpaghettiRush() {
       {/* Main Game Arena */}
       <div className="relative w-full h-full flex items-center justify-center min-h-screen">
         
-        {/* Central Pot */}
+        {/* Central Pot - The target for all ingredients */}
         <div className="relative z-20">
           <PotDropZone 
             onDrop={handleIngredientDrop}
@@ -168,7 +168,7 @@ export default function SpaghettiRush() {
           />
         </div>
 
-        {/* Circular Ingredients Arrangement */}
+        {/* Circular Ring of Ingredients */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="relative w-full h-full flex items-center justify-center">
             {INGREDIENTS.map((ingredient, index) => {
@@ -185,7 +185,7 @@ export default function SpaghettiRush() {
                   style={{
                     left: `calc(50% + ${x}px)`,
                     top: `calc(50% + ${y}px)`,
-                    transform: `translate(-50%, -50%)`, // Centers the tile relative to its x/y point
+                    transform: `translate(-50%, -50%)`, 
                   }}
                 >
                   <IngredientTile

@@ -1,4 +1,6 @@
 
+"use client"
+
 import React from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
@@ -26,30 +28,39 @@ export const IngredientTile: React.FC<IngredientTileProps> = ({
   };
 
   return (
+    /* Ingredient: {ingredient.name} (ID: {ingredient.id}) */
     <div
       draggable={!isDisabled}
       onDragStart={handleDragStart}
       onClick={() => !isDisabled && onSelect(ingredient.id)}
       className={cn(
-        "group relative flex flex-col items-center p-2 bg-white rounded-2xl shadow-xl transition-all duration-300 w-24 md:w-28",
-        isDisabled ? "opacity-20 grayscale cursor-not-allowed scale-75" : "cursor-grab active:cursor-grabbing hover:scale-110 hover:shadow-2xl z-10",
-        isSelectedForMobile && "ring-4 ring-accent scale-110 shadow-accent/30 shadow-2xl z-30"
+        "group relative flex flex-col items-center p-2 transition-all duration-300 w-24 md:w-28",
+        isDisabled ? "opacity-10 grayscale cursor-not-allowed scale-75" : "cursor-grab active:cursor-grabbing hover:scale-110 z-10",
+        isSelectedForMobile && "scale-110 z-30 drop-shadow-[0_0_15px_rgba(224,133,156,0.6)]"
       )}
     >
-      <div className="relative w-16 h-16 md:w-20 md:h-20 mb-1 overflow-hidden rounded-xl bg-slate-50">
+      {/* Visual representation of the ingredient */}
+      <div className="relative w-20 h-20 md:w-24 md:h-24 mb-1">
         <Image
           src={ingredient.img}
-          alt={ingredient.name}
+          alt={`Ingredient: ${ingredient.name}`}
           fill
-          className="object-cover"
+          className="object-contain"
           data-ai-hint={ingredient.hint}
         />
       </div>
-      <span className="text-[10px] md:text-xs font-bold text-center leading-tight uppercase tracking-tight text-slate-700 px-1 truncate w-full">
+
+      {/* Ingredient name tag */}
+      <span className={cn(
+        "text-[10px] md:text-xs font-black text-center leading-tight uppercase tracking-widest px-2 py-1 rounded-full",
+        "bg-black/5 text-slate-800 backdrop-blur-sm",
+        isDisabled && "hidden"
+      )}>
         {ingredient.name}
       </span>
+      
       {!isDisabled && !isSelectedForMobile && (
-        <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity pointer-events-none" />
+        <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 rounded-full transition-opacity pointer-events-none" />
       )}
     </div>
   );
