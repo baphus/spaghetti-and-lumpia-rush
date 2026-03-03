@@ -9,6 +9,10 @@ export interface Ingredient {
   hint: string;
 }
 
+/**
+ * Ingredients for Spaghetti Rush
+ * Required: Pasta, Tomato Sauce, Ground Meat, Garlic, Onion
+ */
 export const SPAGHETTI_INGREDIENTS: Ingredient[] = [
   { id: 's1', name: 'Spaghetti Pasta', img: PlaceHolderImages.find(img => img.id === 'spaghetti-pasta')?.imageUrl || '', isCorrect: true, hint: 'spaghetti pasta' },
   { id: 's2', name: 'Tomato Sauce', img: PlaceHolderImages.find(img => img.id === 'tomato-sauce')?.imageUrl || '', isCorrect: true, hint: 'tomato sauce' },
@@ -22,15 +26,20 @@ export const SPAGHETTI_INGREDIENTS: Ingredient[] = [
   { id: 's10', name: 'Fish Sauce', img: PlaceHolderImages.find(img => img.id === 'fish-sauce')?.imageUrl || '', isCorrect: false, hint: 'fish sauce' },
 ];
 
+/**
+ * Ingredients for Lumpia Rush
+ * Correct Options: Ground Pork, Carrots, Cabbage, Soy Sauce, Black Pepper, Bean Sprouts
+ */
 export const LUMPIA_INGREDIENTS: Ingredient[] = [
   { id: 'l1', name: 'Ground Pork', img: PlaceHolderImages.find(img => img.id === 'ground-pork')?.imageUrl || '', isCorrect: true, hint: 'raw meat' },
   { id: 'l2', name: 'Carrots', img: PlaceHolderImages.find(img => img.id === 'carrots')?.imageUrl || '', isCorrect: true, hint: 'shredded carrots' },
   { id: 'l3', name: 'Cabbage', img: PlaceHolderImages.find(img => img.id === 'cabbage')?.imageUrl || '', isCorrect: true, hint: 'cabbage' },
   { id: 'l4', name: 'Soy Sauce', img: PlaceHolderImages.find(img => img.id === 'soy-sauce')?.imageUrl || '', isCorrect: true, hint: 'sauce bottle' },
   { id: 'l5', name: 'Black Pepper', img: PlaceHolderImages.find(img => img.id === 'pepper')?.imageUrl || '', isCorrect: true, hint: 'black pepper' },
-  { id: 'l6', name: 'Strawberry', img: PlaceHolderImages.find(img => img.id === 'strawberry')?.imageUrl || '', isCorrect: false, hint: 'strawberry' },
-  { id: 'l7', name: 'Ice Cream', img: PlaceHolderImages.find(img => img.id === 'ice-cream')?.imageUrl || '', isCorrect: false, hint: 'ice cream' },
-  { id: 'l8', name: 'Pizza Slice', img: PlaceHolderImages.find(img => img.id === 'pizza')?.imageUrl || '', isCorrect: false, hint: 'pizza slice' },
-  { id: 'l9', name: 'Battery', img: PlaceHolderImages.find(img => img.id === 'battery')?.imageUrl || '', isCorrect: false, hint: 'battery' },
-  { id: 'l10', name: 'Old Shoe', img: PlaceHolderImages.find(img => img.id === 'shoe')?.imageUrl || '', isCorrect: false, hint: 'old shoe' },
+  { id: 'l6', name: 'Bean Sprouts', img: PlaceHolderImages.find(img => img.id === 'bean-sprouts')?.imageUrl || '', isCorrect: true, hint: 'bean sprouts' },
+  { id: 'l7', name: 'Strawberry', img: PlaceHolderImages.find(img => img.id === 'strawberry')?.imageUrl || '', isCorrect: false, hint: 'strawberry' },
+  { id: 'l8', name: 'Ice Cream', img: PlaceHolderImages.find(img => img.id === 'ice-cream')?.imageUrl || '', isCorrect: false, hint: 'ice cream' },
+  { id: 'l9', name: 'Pizza Slice', img: PlaceHolderImages.find(img => img.id === 'pizza')?.imageUrl || '', isCorrect: false, hint: 'pizza slice' },
+  { id: 'l10', name: 'Battery', img: PlaceHolderImages.find(img => img.id === 'battery')?.imageUrl || '', isCorrect: false, hint: 'battery' },
+  { id: 'l11', name: 'Old Shoe', img: PlaceHolderImages.find(img => img.id === 'shoe')?.imageUrl || '', isCorrect: false, hint: 'old shoe' },
 ];

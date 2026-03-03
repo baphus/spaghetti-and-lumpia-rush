@@ -97,6 +97,12 @@
       "imageHint": "black pepper"
     },
     {
+      "id": "bean-sprouts",
+      "description": "REPLACE ME: Upload a transparent PNG of bean sprouts",
+      "imageUrl": "https://images.unsplash.com/photo-1515471204579-f30b050d06cc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxiZWFuJTIwc3Byb3V0c3xlbnwwfHx8fDE3NzI1NTIzMDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bean sprouts"
+    },
+    {
       "id": "strawberry",
       "description": "REPLACE ME: Upload a transparent PNG of a strawberry",
       "imageUrl": "https://images.unsplash.com/photo-1594282241894-4da286138f44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdHJhd2JlcnJ5fGVufDB8fHx8MTc3MjUzMTExMXww&ixlib=rb-4.1.0&q=80&w=1080",

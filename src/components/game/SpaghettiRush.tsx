@@ -23,6 +23,9 @@ export default function SpaghettiRush() {
   const [mobileSelectedId, setMobileSelectedId] = useState<string | null>(null);
   const [radius, setRadius] = useState(300);
 
+  /**
+   * Shuffles ingredients every time a game session starts
+   */
   const shuffleArray = (array: Ingredient[]) => {
     const shuffled = [...array];
     for (let i = shuffled.length - 1; i > 0; i--) {
@@ -55,6 +58,7 @@ export default function SpaghettiRush() {
       const height = window.innerHeight;
       const minDim = Math.min(width, height);
       
+      // Responsive radius for the ingredient circle
       if (width < 640) {
         setRadius(Math.max(160, minDim * 0.42));
       } else {
@@ -70,19 +74,27 @@ export default function SpaghettiRush() {
   const evaluateGame = useCallback((finalIngredients: string[]) => {
     const activeIngredients = gameType === 'SPAGHETTI' ? SPAGHETTI_INGREDIENTS : LUMPIA_INGREDIENTS;
     
+    // Player MUST select 5 items
     if (finalIngredients.length < 5) {
       setGameState('DEFEAT');
       return;
     }
 
+    // Victory condition: All selected items must be from the "isCorrect" pool.
+    // This allows games where there are more than 5 correct options (like Lumpia now).
     const allCorrect = finalIngredients.every(id => {
       const ingredient = activeIngredients.find(i => i.id === id);
       return ingredient?.isCorrect === true;
     });
 
-    const hasAllFiveCorrect = activeIngredients.filter(i => i.isCorrect).every(i => finalIngredients.includes(i.id));
+    // For Spaghetti, ensure they didn't miss anything (since it has exactly 5 correct items)
+    const correctPoolCount = activeIngredients.filter(i => i.isCorrect).length;
+    const hasEnoughSelection = finalIngredients.length === 5;
 
-    if (allCorrect && hasAllFiveCorrect) {
+    // Special check for Spaghetti: If there are exactly 5 correct ingredients in the pool, 
+    // and they pick 5 correct ones, they win.
+    // For Lumpia: If they pick 5 items and all are from the (now 6) correct items, they win.
+    if (allCorrect && hasEnoughSelection) {
       setGameState('VICTORY');
     } else {
       setGameState('DEFEAT');
@@ -127,6 +139,7 @@ export default function SpaghettiRush() {
   if (gameState === 'START') {
     return (
       <div className="min-h-screen flex items-center justify-center p-6 bg-[#FDFBF7] relative overflow-hidden">
+        {/* Background Decorative Icons */}
         <div className="absolute inset-0 opacity-5 pointer-events-none">
           <div className="absolute top-10 left-10 rotate-12"><ChefHat size={120} /></div>
           <div className="absolute bottom-10 right-10 -rotate-12"><ChefHat size={150} /></div>
@@ -144,6 +157,7 @@ export default function SpaghettiRush() {
           </div>
           
           <div className="flex flex-col gap-6 items-center">
+            {/* Primary Game Button */}
             <Button 
               onClick={() => startGame('SPAGHETTI')} 
               size="lg" 
@@ -159,6 +173,7 @@ export default function SpaghettiRush() {
                <div className="h-px bg-slate-200 flex-1" />
             </div>
 
+            {/* Secondary Game Button */}
             <Button 
               onClick={() => startGame('LUMPIA')} 
               variant="outline"
@@ -174,14 +189,17 @@ export default function SpaghettiRush() {
 
   return (
     <div className="min-h-screen bg-[#F4F1F0] relative overflow-hidden flex items-center justify-center">
+      {/* Table Background Layer */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/marble-white.png')]" />
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_2px_2px,rgba(0,0,0,0.1)_1px,transparent_0)] bg-[length:40px_40px]" />
       </div>
 
+      {/* HUD - Part of background visually */}
       <HUD timeLeft={timeLeft} selectedCount={selectedIngredients.length} />
 
       <div className="relative w-full h-full flex items-center justify-center min-h-screen">
+        {/* Central Cooking Area */}
         <div className="relative z-20">
           <PotDropZone 
             onDrop={handleIngredientDrop}
@@ -192,6 +210,7 @@ export default function SpaghettiRush() {
           />
         </div>
 
+        {/* Circular Ring of Ingredients */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="relative w-full h-full flex items-center justify-center">
             {shuffledIngredients.map((ingredient, index) => {
@@ -223,6 +242,7 @@ export default function SpaghettiRush() {
         </div>
       </div>
 
+      {/* Overlays for Game End */}
       {(gameState === 'VICTORY' || gameState === 'DEFEAT') && (
         <ResultScreen 
           isVictory={gameState === 'VICTORY'}
