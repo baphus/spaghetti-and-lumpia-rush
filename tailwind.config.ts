@@ -80,14 +80,19 @@ export default {
         },
         'boil': {
           '0%, 100%': { transform: 'translateY(0) scale(1)', opacity: '0.3' },
-          '50%': { transform: 'translateY(-10px) scale(1.2)', opacity: '0.6' },
+          '50%': { transform: 'translateY(-15px) scale(1.3)', opacity: '0.7' },
+        },
+        'splash': {
+          '0%': { transform: 'scale(1)', opacity: '1' },
+          '100%': { transform: 'scale(1.5)', opacity: '0' },
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'boil-slow': 'boil 2s infinite ease-in-out',
-        'boil-fast': 'boil 1.2s infinite ease-in-out',
+        'boil-slow': 'boil 2.5s infinite ease-in-out',
+        'boil-fast': 'boil 1.5s infinite ease-in-out',
+        'splash': 'splash 0.6s ease-out forwards',
       },
     },
   },

@@ -23,7 +23,10 @@ export const IngredientTile: React.FC<IngredientTileProps> = ({
       e.preventDefault();
       return;
     }
+    // Set the ID for the drop zone
     e.dataTransfer.setData('ingredientId', ingredient.id);
+    // Improve drag visibility
+    e.dataTransfer.effectAllowed = 'move';
   };
 
   return (
@@ -33,17 +36,17 @@ export const IngredientTile: React.FC<IngredientTileProps> = ({
       onDragStart={handleDragStart}
       onClick={() => !isDisabled && onSelect(ingredient.id)}
       className={cn(
-        "group relative flex flex-col items-center p-2 transition-all duration-300 w-24 md:w-28",
-        isDisabled ? "opacity-10 grayscale cursor-not-allowed scale-75" : "cursor-grab active:cursor-grabbing hover:scale-110 z-10",
-        isSelectedForMobile && "scale-110 z-30 drop-shadow-[0_0_15px_rgba(224,133,156,0.6)]"
+        "group relative flex flex-col items-center p-2 transition-all duration-300 w-24 md:w-28 select-none",
+        isDisabled ? "opacity-0 scale-50 pointer-events-none" : "cursor-grab active:cursor-grabbing hover:scale-110 z-10",
+        isSelectedForMobile && "scale-110 z-30 drop-shadow-[0_0_20px_rgba(224,133,156,0.8)]"
       )}
     >
-      {/* Visual representation of the ingredient */}
-      <div className="relative w-20 h-20 md:w-24 md:h-24">
+      <div className="relative w-20 h-20 md:w-24 md:h-24 pointer-events-none">
         <Image
           src={ingredient.img}
-          alt={`Ingredient: ${ingredient.name}`}
+          alt={ingredient.name}
           fill
+          draggable={false} // Disable default browser image drag to allow container drag
           className="object-contain"
           data-ai-hint={ingredient.hint}
         />

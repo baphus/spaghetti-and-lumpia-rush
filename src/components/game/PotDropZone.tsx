@@ -1,4 +1,6 @@
-import React from 'react';
+"use client"
+
+import React, { useState, useEffect } from 'react';
 import { Utensils } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -15,6 +17,8 @@ export const PotDropZone: React.FC<PotDropZoneProps> = ({
   setIsDraggingOver,
   selectedCount,
 }) => {
+  const [showSplash, setShowSplash] = useState(false);
+
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDraggingOver(true);
@@ -28,39 +32,54 @@ export const PotDropZone: React.FC<PotDropZoneProps> = ({
     e.preventDefault();
     setIsDraggingOver(false);
     const id = e.dataTransfer.getData('ingredientId');
-    if (id) onDrop(id);
+    if (id) {
+      onDrop(id);
+      triggerSplash();
+    }
   };
+
+  const triggerSplash = () => {
+    setShowSplash(true);
+    setTimeout(() => setShowSplash(false), 600);
+  };
+
+  // Watch for count changes to trigger splash for mobile clicks too
+  useEffect(() => {
+    if (selectedCount > 0) {
+      triggerSplash();
+    }
+  }, [selectedCount]);
 
   return (
     <div
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDropEvent}
-      onClick={() => selectedCount < 5 && onDrop('')}
       className={cn(
-        "relative w-56 h-56 md:w-80 md:h-80 rounded-full flex items-center justify-center transition-all duration-500",
-        "bg-slate-800 border-[14px] border-slate-600 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] overflow-hidden",
-        isDraggingOver && "scale-110 border-primary shadow-primary/40",
+        "relative w-64 h-64 md:w-96 md:h-96 rounded-full flex items-center justify-center transition-all duration-300",
+        "bg-slate-800 border-[16px] border-slate-600 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]",
+        isDraggingOver && "scale-105 border-primary shadow-primary/30",
+        showSplash && "animate-bounce"
       )}
     >
       {/* Handles */}
-      <div className="absolute -left-6 top-1/2 -translate-y-1/2 w-8 h-16 bg-slate-600 rounded-l-lg z-0" />
-      <div className="absolute -right-6 top-1/2 -translate-y-1/2 w-8 h-16 bg-slate-600 rounded-r-lg z-0" />
+      <div className="absolute -left-8 top-1/2 -translate-y-1/2 w-10 h-20 bg-slate-600 rounded-l-xl z-0 shadow-inner" />
+      <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-10 h-20 bg-slate-600 rounded-r-xl z-0 shadow-inner" />
 
       {/* Boiling liquid effect */}
-      <div className="absolute inset-2 bg-blue-500/20 rounded-full overflow-hidden">
+      <div className="absolute inset-2 bg-blue-400/10 rounded-full overflow-hidden">
         <div className="absolute inset-0 flex flex-wrap justify-around p-8 opacity-40">
-          {[...Array(12)].map((_, i) => (
+          {[...Array(15)].map((_, i) => (
             <div
               key={i}
               className={cn(
-                "w-4 h-4 md:w-8 md:h-8 bg-white/50 rounded-full blur-sm",
+                "w-4 h-4 md:w-8 md:h-8 bg-white/40 rounded-full blur-md",
                 i % 2 === 0 ? "animate-boil-slow" : "animate-boil-fast"
               )}
               style={{ 
-                animationDelay: `${i * 0.2}s`,
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
+                animationDelay: `${i * 0.15}s`,
+                top: `${Math.random() * 90}%`,
+                left: `${Math.random() * 90}%`,
                 position: 'absolute'
               }}
             />
@@ -68,21 +87,27 @@ export const PotDropZone: React.FC<PotDropZoneProps> = ({
         </div>
       </div>
 
+      {/* Splash Animation Ring */}
+      {showSplash && (
+        <div className="absolute inset-0 border-[20px] border-white/40 rounded-full animate-ping pointer-events-none z-20" />
+      )}
+
       {/* Decorative inner rim */}
-      <div className="absolute inset-0 border-[8px] border-black/20 rounded-full pointer-events-none" />
+      <div className="absolute inset-0 border-[10px] border-black/30 rounded-full pointer-events-none" />
 
       {/* Center content */}
       <div className="z-10 text-white flex flex-col items-center">
         <div className={cn(
-          "bg-white/10 p-4 rounded-full transition-transform",
-          isDraggingOver && "animate-bounce scale-125"
+          "bg-white/5 p-6 rounded-full transition-all duration-300",
+          isDraggingOver && "scale-125 bg-white/20",
+          showSplash && "scale-150 rotate-12"
         )}>
-          <Utensils className="w-8 h-8 md:w-12 md:h-12" />
+          <Utensils className="w-10 h-10 md:w-16 md:h-16 opacity-80" />
         </div>
       </div>
 
       {/* Steam effect */}
-      <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-32 opacity-10 bg-gradient-to-t from-white to-transparent blur-2xl pointer-events-none animate-pulse" />
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 opacity-15 bg-gradient-to-t from-white to-transparent blur-3xl pointer-events-none animate-pulse" />
     </div>
   );
 };

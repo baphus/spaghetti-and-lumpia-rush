@@ -3,61 +3,61 @@
     {
       "id": "spaghetti-pasta",
       "description": "REPLACE ME: Upload a transparent PNG of dried spaghetti",
-      "imageUrl": "https://images.unsplash.com/photo-1579584035092-053b2bd1cf12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzcGFnaGV0dGklMjBwYXN0YXxlbnwwfHx8fDE3NzI1NDE3Njl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550796/ChatGPT_Image_Mar_3_2026_10_45_14_PM_ibucao.png",
       "imageHint": "spaghetti pasta"
     },
     {
       "id": "tomato-sauce",
       "description": "REPLACE ME: Upload a transparent PNG of tomato sauce",
-      "imageUrl": "https://images.unsplash.com/photo-1529566260205-50597c058463?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0b21hdG8lMjBzYXVjZXxlbnwwfHx8fDE3NzI1NDcyOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550667/ChatGPT_Image_Mar_3_2026_10_49_17_PM_jmdelu.png",
       "imageHint": "tomato sauce"
     },
     {
       "id": "ground-meat",
       "description": "REPLACE ME: Upload a transparent PNG of ground meat",
-      "imageUrl": "https://images.unsplash.com/photo-1629725061970-2edfd1c52256?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncm91bmQlMjBtZWF0fGVufDB8fHx8MTc3MjU0NzI5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550668/ChatGPT_Image_Mar_3_2026_10_50_49_PM_fx0urj.png",
       "imageHint": "ground meat"
     },
     {
       "id": "garlic",
       "description": "REPLACE ME: Upload a transparent PNG of garlic",
-      "imageUrl": "https://images.unsplash.com/photo-1755999388544-b113e804b573?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnYXJsaWMlMjBidWxifGVufDB8fHx8MTc3MjU0NzI5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550668/ChatGPT_Image_Mar_3_2026_10_54_29_PM_fvc8nv.png",
       "imageHint": "garlic bulb"
     },
     {
       "id": "onion",
       "description": "REPLACE ME: Upload a transparent PNG of onion",
-      "imageUrl": "https://images.unsplash.com/photo-1770430609141-48f0d1d5bf8d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx5ZWxsb3clMjBvbmlvbnxlbnwwfHx8fDE3NzI1NDcyOTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550662/ChatGPT_Image_Mar_3_2026_10_52_31_PM_qbnjw1.png",
       "imageHint": "yellow onion"
     },
     {
       "id": "chocolate-syrup",
       "description": "REPLACE ME: Upload a transparent PNG of chocolate syrup",
-      "imageUrl": "https://images.unsplash.com/photo-1623000850229-ad83232ea6c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaG9jb2xhdGUlMjBzeXJ1cHxlbnwwfHx8fDE3NzI1NDcyOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550662/ChatGPT_Image_Mar_3_2026_10_56_43_PM_i3oryg.png",
       "imageHint": "chocolate syrup"
     },
     {
       "id": "banana-slices",
       "description": "REPLACE ME: Upload a transparent PNG of banana slices",
-      "imageUrl": "https://images.unsplash.com/photo-1764957078725-74ca0ecc23a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YmFuYW5hJTIwc2xpY2VzfGVufDB8fHx8MTc3MjU0NzI5MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550667/ChatGPT_Image_Mar_3_2026_11_09_38_PM_sgupmq.png",
       "imageHint": "banana slices"
     },
     {
       "id": "marshmallows",
       "description": "REPLACE ME: Upload a transparent PNG of marshmallows",
-      "imageUrl": "https://images.unsplash.com/photo-1635275074882-09b3dbd50155?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3aGl0ZSUyMG1hcnNobWFsbG93c3xlbnwwfHx8fDE3NzI1NDcyOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772550667/vinegar-1l_wjnm9d.png",
       "imageHint": "white marshmallows"
     },
     {
       "id": "toothpaste",
       "description": "REPLACE ME: Upload a transparent PNG of toothpaste",
-      "imageUrl": "https://images.unsplash.com/photo-1706612203605-a2c0891f5766?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0b290aHBhc3RlJTIwdHViZXxlbnwwfHx8fDE3NzI1NDcyOTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772551051/ChatGPT_Image_Mar_3_2026_11_17_10_PM_yf45k9.png",
       "imageHint": "toothpaste tube"
     },
     {
       "id": "fish-sauce",
       "description": "REPLACE ME: Upload a transparent PNG of fish sauce",
-      "imageUrl": "https://images.unsplash.com/photo-1582581720432-de83a98176ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmaXNoJTIwc2F1Y2V8ZW58MHx8fHwxNzcyNTQ3MjkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://res.cloudinary.com/dll6it35i/image/upload/v1772551257/ChatGPT_Image_Mar_3_2026_11_20_30_PM_yxu8e9.png",
       "imageHint": "fish sauce"
     },
     {
